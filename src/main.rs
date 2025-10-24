@@ -13,12 +13,14 @@ impl system::Config for Runtime {
     type Nonce = types::Nonce;
     type BlockNumber = types::BlockNumber;
 }
-
+impl balances::Config for Runtime {
+    type Balance = types::Balance;
+}
 
 #[derive(Debug)]
 pub struct Runtime {
     system: system::Pallet<Runtime>,
-    balances: balances::Pallet<types::AccountId, types::Balance>,
+    balances: balances::Pallet<Runtime>,
 }
 impl Runtime {
     fn new() -> Self{
